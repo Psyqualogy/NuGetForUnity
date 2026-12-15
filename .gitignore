@@ -4,3 +4,7 @@
 **/.idea
 
 src/NuGetForUnity/Editor/NuGetForUnity.csproj*
+
+# Unity 7 writes an MSBuild project and props beside every asmdef; both embed an absolute path.
+*.gen.csproj
+*.gen.props
