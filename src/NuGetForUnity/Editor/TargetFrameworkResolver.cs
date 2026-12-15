@@ -36,6 +36,15 @@ namespace NugetForUnity
         {
             new TargetFrameworkSupport("unity"),
 
+            // .net core family (net5.0 and later). Unity 7000.0 compiles user scripts against .NET 10,
+            // so its libraries must come from these groups rather than the netstandard ones, which
+            // still carry their own copies of framework types. Newest first.
+            new TargetFrameworkSupport("net100", new UnityVersion(7000, 0, 0, 'a', 0), DotnetVersionCompatibilityLevel.NetStandard20Or21),
+            new TargetFrameworkSupport("net90", new UnityVersion(7000, 0, 0, 'a', 0), DotnetVersionCompatibilityLevel.NetStandard20Or21),
+            new TargetFrameworkSupport("net80", new UnityVersion(7000, 0, 0, 'a', 0), DotnetVersionCompatibilityLevel.NetStandard20Or21),
+            new TargetFrameworkSupport("net70", new UnityVersion(7000, 0, 0, 'a', 0), DotnetVersionCompatibilityLevel.NetStandard20Or21),
+            new TargetFrameworkSupport("net60", new UnityVersion(7000, 0, 0, 'a', 0), DotnetVersionCompatibilityLevel.NetStandard20Or21),
+
             // .net framework (as we don't support unity < 2018 we can expect that at least .net framework 4.4 is supported)
             new TargetFrameworkSupport("net48", new UnityVersion(2021, 2, 0, 'f', 0), DotnetVersionCompatibilityLevel.NetFramework46Or48),
             new TargetFrameworkSupport("net472", null, DotnetVersionCompatibilityLevel.NetFramework46Or48),
@@ -126,6 +135,12 @@ namespace NugetForUnity
                         {
                             case "unity":
                                 return 1; // keep it first
+                            case "net100":
+                            case "net90":
+                            case "net80":
+                            case "net70":
+                            case "net60":
+                                return 2; // the .NET family Unity 7000 compiles against, ahead of .NET Standard
                             case "netstandard21":
                                 return 2; // Prefer .NET Standard 2.x over .NET Framework
                             case "netstandard20":
