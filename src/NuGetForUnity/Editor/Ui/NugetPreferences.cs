@@ -90,7 +90,13 @@ namespace NugetForUnity.Ui
         {
             shouldShowPackagesConfigPathWarning = ConfigurationManager.NugetConfigFile.InstallLocation == PackageInstallLocation.CustomWithinAssets &&
                                                   !UnityPathHelper.IsPathInAssets(ConfigurationManager.NugetConfigFile.PackagesConfigDirectoryPath);
+#if UNITY_7000_0_OR_NEWER
+            // Unity loads assemblies from a stream, so AppDomain can also return assemblies that
+            // were already unloaded; the editor's own list is the loaded set (UAC0005).
+            var assemblies = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies();
+#else
             var assemblies = AppDomain.CurrentDomain.GetAssemblies();
+#endif
             var enabledPlugins = new HashSet<NugetForUnityPluginId>(ConfigurationManager.NugetConfigFile.EnabledPlugins);
             plugins = assemblies.Where(assembly => assembly.FullName.IndexOf("NugetForUnityPlugin", StringComparison.OrdinalIgnoreCase) >= 0)
                 .Select(assembly => new NugetPlugin(assembly, enabledPlugins.Remove(new NugetForUnityPluginId(assembly))))
@@ -637,7 +643,13 @@ namespace NugetForUnity.Ui
                 Assembly = assembly;
                 Enabled = enabled;
                 Name = Assembly.GetName().Name;
+#if UNITY_7000_0_OR_NEWER
+                // Assembly.Location is always empty in Unity, which made every stored plugin id
+                // mismatch its live assembly; the extension asks the editor for the real path (UAC0007).
+                Path = Assembly.GetLoadedAssemblyPath();
+#else
                 Path = Assembly.Location;
+#endif
             }
 
             public NugetPlugin(string name, string path)
