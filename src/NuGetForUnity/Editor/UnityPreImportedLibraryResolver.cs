@@ -87,8 +87,10 @@ namespace NugetForUnity
             var failedToGetAssembliesFromUnity = false;
             try
             {
+#pragma warning disable CS0618 // CompilationPipeline.GetAssemblies is obsolete in Unity 7; GetProjects/ProjectInfo has no allReferences equivalent, so the legacy call stays for now
                 projectAssemblies = CompilationPipeline.GetAssemblies(assemblyType)
                     .Where(playerAssembly => playerAssembly.flags != AssemblyFlags.EditorAssembly);
+#pragma warning restore CS0618
             }
             catch (Exception exception)
             {
@@ -120,8 +122,10 @@ namespace NugetForUnity
             IEnumerable<Assembly> editorOnlyAssemblies;
             try
             {
+#pragma warning disable CS0618 // CompilationPipeline.GetAssemblies is obsolete in Unity 7; GetProjects/ProjectInfo has no allReferences equivalent, so the legacy call stays for now
                 editorOnlyAssemblies = CompilationPipeline.GetAssemblies(AssembliesType.Editor)
                     .Where(assembly => assembly.flags == AssemblyFlags.EditorAssembly);
+#pragma warning restore CS0618
             }
             catch (Exception exception)
             {

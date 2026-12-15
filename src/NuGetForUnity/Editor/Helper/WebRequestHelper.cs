@@ -32,12 +32,12 @@ namespace NugetForUnity.Helper
         {
             // Mono doesn't have a Certificate Authority, so we have to provide all validation manually. Currently just accept anything.
             // See here: http://stackoverflow.com/questions/4926676/mono-webrequest-fails-with-https
+#pragma warning disable SYSLIB0014 // Type or member is obsolete: this synchronous stream helper has no HttpClient drop-in
             ServicePointManager.ServerCertificateValidationCallback = (sender, certificate, chain, sslPolicyErrors) => true;
             try
             {
-#pragma warning disable SYSLIB0014 // Type or member is obsolete
                 var getRequest = (HttpWebRequest)WebRequest.Create(url);
-#pragma warning restore SYSLIB0014 // Type or member is obsolete
+#pragma warning restore SYSLIB0014 // Type or member is obsolete: this synchronous stream helper has no HttpClient drop-in
                 getRequest.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.None;
                 getRequest.Timeout = timeOut ?? ConfigurationManager.NugetConfigFile.RequestTimeoutSeconds * 1000;
 
