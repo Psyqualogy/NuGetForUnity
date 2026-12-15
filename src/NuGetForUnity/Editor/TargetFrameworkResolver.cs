@@ -176,6 +176,13 @@ namespace NugetForUnity
                         return DotnetVersionCompatibilityLevel.NetFramework46Or48;
                     case ApiCompatibilityLevel.NET_Standard_2_0:
                         return DotnetVersionCompatibilityLevel.NetStandard20Or21;
+#if UNITY_7000_0_OR_NEWER
+                    // Unity 7000 compiles user scripts against .NET 10 and reports this as its own
+                    // level. It resolves to the same family, so every group that worked before still
+                    // matches; the net5.0+ groups are tried first for that family.
+                    case ApiCompatibilityLevel.NET:
+                        return DotnetVersionCompatibilityLevel.NetStandard20Or21;
+#endif
                     default:
                         return DotnetVersionCompatibilityLevel.None;
                 }
